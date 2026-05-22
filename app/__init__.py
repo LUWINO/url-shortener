@@ -9,7 +9,7 @@ def create_app():
     app.config['SECRET_KEY'] = 'dev-secret-key-change-in-production'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-    db.init.app(app)
+    db.init_app(app)
 
     from app.routes import main
     app.register_blueprint(main)
