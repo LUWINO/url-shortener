@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form action="shorten" method="POST">
+    <input type="text" name="long_url" placeholder="Paste your long URL here..." required>
+    <button type="submit">Shorten URL</button>
+</form>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+{% if short_code %}
+<div class="result">
+    <strong>Your short URL:</strong><br>
+    <a href="/{{short_code}}">http://localhost:5000/{{short_code}}</a>
+</div>
+{% endif %}
+
+{% endblock %}
