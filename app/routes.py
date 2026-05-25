@@ -1,4 +1,4 @@
-from flask import Blueprint, redirect, render_template, request
+from flask import Blueprint, redirect, render_template, request, url_for
 from app import db
 from app.models import URL
 import secrets
@@ -23,7 +23,7 @@ def shorten():
     new_url = URL(long_url=long_url, short_code=short_code)
     db.session.add(new_url)
     db.session.commit()
-    return render_template('index.html', short_code=short_code, long_url=long_url)
+    return redirect(url_for('main.redirect_url', short_code=short_code))
 
 @main.route('/<short_code>')
 def redirect_url(short_code):
